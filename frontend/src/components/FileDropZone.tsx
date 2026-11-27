@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useRef, useState } from 'react';
+import { UploadCloud } from 'lucide-react';
 
 interface FileDropZoneProps {
   accept?: string;
@@ -14,8 +15,8 @@ interface FileDropZoneProps {
 export default function FileDropZone({
   accept = '.pdf',
   multiple = false,
-  label = 'Drop your file here',
-  sublabel = 'or click to browse',
+  label = 'Drop document files here',
+  sublabel = 'or click to browse local storage',
   onFiles,
   children,
 }: FileDropZoneProps) {
@@ -57,12 +58,11 @@ export default function FileDropZone({
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
       className={`
-        relative cursor-pointer rounded-2xl border-2 border-dashed p-8
-        flex flex-col items-center justify-center gap-3
-        transition-all duration-300 min-h-[180px]
+        relative cursor-pointer rounded-xl border border-dashed
+        flex flex-col items-center justify-center p-8 transition-colors
         ${dragging
-          ? 'border-purple-500 bg-purple-500/10 scale-[1.02]'
-          : 'border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]'
+          ? 'border-white/40 bg-[#232325]'
+          : 'border-white/[0.12] bg-[#161618] hover:border-white/[0.24] hover:bg-[#1a1a1d]'
         }
       `}
     >
@@ -76,15 +76,15 @@ export default function FileDropZone({
       />
 
       {children || (
-        <>
-          <div className={`text-4xl transition-transform duration-300 ${dragging ? 'scale-125' : ''}`}>
-            📄
+        <div className="flex flex-col items-center text-center gap-2.5">
+          <div className="w-10 h-10 rounded-lg bg-[#232325] border border-white/[0.08] flex items-center justify-center text-zinc-300">
+            <UploadCloud className="w-5 h-5" strokeWidth={1.5} />
           </div>
-          <div className="text-center">
-            <p className="text-sm font-semibold text-white/80">{label}</p>
-            <p className="text-xs text-white/40 mt-1">{sublabel}</p>
+          <div>
+            <p className="text-sm font-medium text-zinc-200">{label}</p>
+            <p className="text-xs text-zinc-500 mt-1 font-mono">{sublabel}</p>
           </div>
-        </>
+        </div>
       )}
     </div>
   );
