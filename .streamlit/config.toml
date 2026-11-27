@@ -1,0 +1,12 @@
+[theme]
+base = "dark"
+primaryColor = "#ededed"
+backgroundColor = "#141415"
+secondaryBackgroundColor = "#19191b"
+textColor = "#ededed"
+borderColor = "rgba(255, 255, 255, 0.08)"
+font = "sans-serif"
+
+[server]
+headless = true
+runOnSave = true

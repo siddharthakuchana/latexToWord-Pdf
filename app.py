@@ -63,7 +63,7 @@ from latex_studio import (
 
 st.set_page_config(
     page_title="DOCstudioPro — Document & PDF Power Suite",
-    page_icon="📑",
+    page_icon="📄",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -73,17 +73,17 @@ st.set_page_config(
 # FEATURE CONSTANTS & STATE MANAGEMENT
 # ==============================================================================
 
-FEATURE_JOINER = "📑 Universal File Merger (PDF & Images)"
-FEATURE_SPLITTER = "✂️ PDF Page Splitter & Range Slicer"
-FEATURE_ORGANIZER = "🔄 PageForge (Rotate, Reorder & Number)"
-FEATURE_SECURITY = "🔐 GuardPDF (Protect, Watermark & Scrub)"
-FEATURE_RASTER = "🖼️ PixelRender (High-Res PDF to Images)"
-FEATURE_DIFF = "⚖️ DiffVision (Visual PDF Comparator)"
-FEATURE_EXTRACTOR = "🔍 TextScope (OCR & Text Extraction)"
-FEATURE_AUDIO = "🎧 AudioDoc (PDF Voice & Narration Reader)"
-FEATURE_COMPRESSOR = "🗜️ Smart File Compressor (Size & Quality)"
-FEATURE_DOCMORPH = "🔄 OmniConvert (PDF ⇄ Word & PDF Renamer)"
-FEATURE_LATEX = "📝 TeXPublish (LaTeX Documents & Math Studio)"
+FEATURE_JOINER = "DocMerge · Universal File Merger"
+FEATURE_SPLITTER = "PageSlicer · PDF Page Splitter & Slicer"
+FEATURE_ORGANIZER = "PageForge · Rotate, Reorder & Number"
+FEATURE_SECURITY = "GuardPDF · Protect, Watermark & Scrub"
+FEATURE_RASTER = "PixelRender · High-Res PDF to Images"
+FEATURE_DIFF = "DiffVision · Visual PDF Comparator"
+FEATURE_EXTRACTOR = "TextScope · OCR & Text Extraction"
+FEATURE_AUDIO = "AudioDoc · PDF Voice Narration"
+FEATURE_COMPRESSOR = "OptiCompress · File Stream Optimizer"
+FEATURE_DOCMORPH = "DocConvert · PDF ⇄ Word & PDF Renamer"
+FEATURE_LATEX = "TeXPublish · LaTeX Documents & Math Studio"
 
 ALL_FEATURES = [
     FEATURE_JOINER,
@@ -133,412 +133,341 @@ def set_active_tool(tool_name):
 
 
 # ==============================================================================
-# ADVANCED CONSTELLATION / SPACE THEMED CSS
+# UNSLOP GRAPHITE WORKBENCH CSS (heydamir/unslop)
 # ==============================================================================
 
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap');
 
-    html, body, [class*="css"] {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+    html, body, [class*="css"], .stApp {
+        font-family: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        background-color: #141415 !important;
+        color: #ededed !important;
     }
 
-    /* Cosmic background elements */
-    .stApp {
-        background: radial-gradient(ellipse at 50% -20%, #1e1b4b 0%, #090d21 45%, #030712 100%);
-        color: #f1f5f9;
+    /* Studio Workstation Header */
+    .studio-hero {
+        background: #19191b;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        padding: 24px 28px;
+        margin-bottom: 20px;
     }
 
-    /* Nebula Hero Banner */
-    .cosmic-hero {
-        position: relative;
-        overflow: hidden;
-        background: linear-gradient(135deg, rgba(30, 27, 75, 0.75) 0%, rgba(15, 23, 42, 0.85) 50%, rgba(3, 7, 18, 0.95) 100%);
-        border: 1px solid rgba(99, 102, 241, 0.35);
-        border-radius: 20px;
-        padding: 26px 32px;
-        margin-bottom: 22px;
-        box-shadow: 0 0 35px rgba(99, 102, 241, 0.2), inset 0 0 30px rgba(56, 189, 248, 0.05);
-        backdrop-filter: blur(14px);
-    }
-
-    .stardust-badge {
+    .studio-badge {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: linear-gradient(135deg, rgba(99, 102, 241, 0.4), rgba(168, 85, 247, 0.3));
-        border: 1px solid rgba(168, 85, 247, 0.5);
-        color: #c084fc;
-        font-family: 'Space Grotesk', sans-serif;
-        font-size: 0.75rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
+        background: #232325;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #a1a1a6;
+        font-family: 'Geist Mono', monospace;
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
         text-transform: uppercase;
-        padding: 4px 14px;
-        border-radius: 9999px;
+        padding: 3px 10px;
+        border-radius: 6px;
         margin-bottom: 12px;
-        box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
     }
 
-    .cosmic-title {
-        font-family: 'Space Grotesk', sans-serif;
-        font-size: 2.3rem;
-        font-weight: 800;
+    .studio-title {
+        font-size: 1.85rem;
+        font-weight: 600;
         letter-spacing: -0.02em;
-        margin: 0 0 8px 0;
-        background: linear-gradient(135deg, #ffffff 15%, #c7d2fe 45%, #38bdf8 80%, #ec4899 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+        margin: 0 0 6px 0;
+        color: #ffffff;
     }
 
-    .cosmic-subtitle {
-        font-size: 1.02rem;
-        color: #94a3b8;
-        line-height: 1.55;
+    .studio-subtitle {
+        font-size: 0.92rem;
+        color: #a1a1a6;
+        line-height: 1.5;
         margin: 0;
     }
 
-    /* Constellation Card Styling */
-    .constellation-card {
-        border-radius: 16px;
-        padding: 16px 18px;
-        background: rgba(15, 23, 42, 0.65);
-        border: 1px solid rgba(99, 102, 241, 0.25);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-        backdrop-filter: blur(12px);
-        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        margin-bottom: 10px;
+    /* Unslop Tool Cards */
+    .studio-card {
+        border-radius: 12px;
+        padding: 14px 16px;
+        background: #19191b;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: border-color 0.15s ease, background 0.15s ease;
+        margin-bottom: 8px;
+        min-height: 110px;
     }
 
-    .constellation-card:hover {
-        transform: translateY(-3px);
-        border-color: rgba(56, 189, 248, 0.6);
-        box-shadow: 0 0 25px rgba(56, 189, 248, 0.25);
+    .studio-card:hover {
+        border-color: rgba(255, 255, 255, 0.18);
+        background: #1e1e21;
     }
 
-    .constellation-card.orbiting {
-        border: 1.5px solid #38bdf8 !important;
-        background: linear-gradient(145deg, rgba(30, 27, 75, 0.8), rgba(15, 23, 42, 0.9)) !important;
-        box-shadow: 0 0 30px rgba(56, 189, 248, 0.4), inset 0 0 15px rgba(99, 102, 241, 0.3) !important;
+    .studio-card.active {
+        border: 1px solid rgba(255, 255, 255, 0.28) !important;
+        background: #232325 !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
     }
 
-    /* Cosmic Chips */
-    .cosmic-badge {
-        font-size: 0.68rem;
-        font-weight: 700;
-        padding: 3px 8px;
-        border-radius: 6px;
+    .mono-tag {
+        font-family: 'Geist Mono', monospace;
+        font-size: 0.65rem;
+        font-weight: 500;
+        padding: 2px 6px;
+        border-radius: 4px;
         text-transform: uppercase;
         letter-spacing: 0.04em;
+        background: #232325;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: #a1a1a6;
         float: right;
     }
-    .badge-supernova {
-        background: rgba(16, 185, 129, 0.2);
-        color: #34d399;
-        border: 1px solid rgba(52, 211, 153, 0.4);
-    }
-    .badge-comet {
-        background: rgba(56, 189, 248, 0.2);
-        color: #38bdf8;
-        border: 1px solid rgba(56, 189, 248, 0.4);
-    }
-    .badge-gravity {
-        background: rgba(245, 158, 11, 0.2);
-        color: #fbbf24;
-        border: 1px solid rgba(251, 191, 36, 0.4);
-    }
-    .badge-scribe {
-        background: rgba(168, 85, 247, 0.2);
-        color: #c084fc;
-        border: 1px solid rgba(192, 132, 252, 0.4);
-    }
-    .badge-guard {
-        background: rgba(239, 68, 68, 0.2);
-        color: #f87171;
-        border: 1px solid rgba(248, 113, 113, 0.4);
-    }
-    .badge-forge {
-        background: rgba(236, 72, 153, 0.2);
-        color: #f472b6;
-        border: 1px solid rgba(244, 114, 182, 0.4);
-    }
-    .badge-diff {
-        background: rgba(6, 182, 212, 0.2);
-        color: #22d3ee;
-        border: 1px solid rgba(34, 211, 238, 0.4);
-    }
-    .badge-audio {
-        background: rgba(139, 92, 246, 0.2);
-        color: #a78bfa;
-        border: 1px solid rgba(167, 139, 250, 0.4);
-    }
-    .badge-pixel {
-        background: rgba(99, 102, 241, 0.2);
-        color: #818cf8;
-        border: 1px solid rgba(129, 140, 248, 0.4);
+
+    .studio-card-title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #ffffff;
+        margin: 2px 0 6px 0;
     }
 
-    /* Mission Control Dropdown Box */
-    .mission-control-box {
-        background: linear-gradient(135deg, rgba(30, 27, 75, 0.4) 0%, rgba(15, 23, 42, 0.6) 100%);
-        border: 1px solid rgba(56, 189, 248, 0.35);
-        border-radius: 16px;
-        padding: 16px 20px;
-        margin: 16px 0 24px 0;
-        box-shadow: 0 0 20px rgba(56, 189, 248, 0.12);
+    .studio-card-desc {
+        font-size: 0.8rem;
+        color: #a1a1a6;
+        line-height: 1.4;
+        margin: 0;
     }
 
     /* Streamlit Containers Border Theme */
     [data-testid="stVerticalBlockBorderWrapper"] {
-        border-color: rgba(99, 102, 241, 0.25) !important;
-        background: rgba(15, 23, 42, 0.45) !important;
+        border-color: rgba(255, 255, 255, 0.08) !important;
+        background: #19191b !important;
         border-radius: 14px !important;
-        backdrop-filter: blur(10px) !important;
     }
 
-    /* Buttons with Celestial Glow */
+    /* Primary button: crisp off-white with dark text */
     button[kind="primary"] {
-        background: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%) !important;
-        border: 1px solid #38bdf8 !important;
-        color: #ffffff !important;
-        font-weight: 600 !important;
-        box-shadow: 0 0 16px rgba(56, 189, 248, 0.35) !important;
-        transition: all 0.2s ease !important;
+        background: #ededed !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        color: #141415 !important;
+        font-weight: 500 !important;
+        border-radius: 8px !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+        transition: background 0.15s ease !important;
     }
     button[kind="primary"]:hover {
-        box-shadow: 0 0 24px rgba(56, 189, 248, 0.6) !important;
-        transform: translateY(-1px) !important;
+        background: #ffffff !important;
+        color: #000000 !important;
     }
 
-    /* Metric Values */
+    /* Secondary button: subtle raised graphite */
+    button[kind="secondary"] {
+        background: #232325 !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        color: #d4d4d8 !important;
+        font-weight: 500 !important;
+        border-radius: 8px !important;
+        transition: background 0.15s ease, border-color 0.15s ease !important;
+    }
+    button[kind="secondary"]:hover {
+        background: #2b2b2f !important;
+        border-color: rgba(255, 255, 255, 0.16) !important;
+        color: #ffffff !important;
+    }
+
+    /* Sidebar styling */
+    [data-testid="stSidebar"] {
+        background-color: #0f0f10 !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* Metric values in tabular monospace */
     div[data-testid="stMetricValue"] {
-        font-family: 'Space Grotesk', sans-serif !important;
-        color: #38bdf8 !important;
-        font-weight: 700 !important;
+        font-family: 'Geist Mono', monospace !important;
+        font-variant-numeric: tabular-nums !important;
+        color: #ffffff !important;
+        font-weight: 600 !important;
     }
 </style>
 """, unsafe_allow_html=True)
 
 
 # ==============================================================================
-# HERO BANNER
+# STUDIO WORKSTATION HEADER
 # ==============================================================================
 
 st.markdown("""
-<div class="cosmic-hero">
-    <div class="stardust-badge">⚡ 10-in-1 Professional Document & PDF Power Suite</div>
-    <div class="cosmic-title">OmniDoc Studio Pro</div>
-    <div class="cosmic-subtitle">
-        An all-in-one suite to <strong>merge multi-format files</strong>, <strong>split & slice pages</strong>, 
-        <strong>rotate & reorder</strong>, <strong>encrypt & watermark</strong>, <strong>rasterize high-res images</strong>, 
-        <strong>compare visual diffs</strong>, <strong>extract text & OCR</strong>, <strong>listen to audio narrations</strong>, 
-        <strong>compress to target sizes</strong>, and <strong>compile LaTeX into Word & PDF</strong>.
+<div class="studio-hero">
+    <div class="studio-badge">Local Document Engineering Suite · v2.4</div>
+    <div class="studio-title">DOCstudioPro</div>
+    <div class="studio-subtitle">
+        Instrument-grade document engineering and compilation workstation. Synthesize multi-format documents, 
+        convert PDF to Word, slice intervals, stamp watermarks, compare pixel diffs, extract OCR telemetry, 
+        and compile LaTeX sources locally with zero cloud leakage.
     </div>
 </div>
 """, unsafe_allow_html=True)
 
 
 # ==============================================================================
-# FEATURE CARDS HUB (VISUAL TOOL SHOWCASE)
+# FEATURE CARDS HUB (UNSLOPPED ENGINE SELECTOR)
 # ==============================================================================
 
-st.markdown("### 🧭 Feature Hub — All 10 Professional Tools")
-st.caption("Click any feature card below or select from the dropdown to activate any tool instantly.")
+st.markdown("### Document Engine Workbench")
+st.caption("Select an engine below or use the dropdown to switch workspaces.")
 
-# Row 1: Document Structure & Compression
-st.markdown("##### 📑 Document Structure & Optimization")
+# Row 1: Document Assembly & Compression
+st.markdown("##### Assembly & Optimization")
 r1_c1, r1_c2, r1_c3, r1_c4 = st.columns(4)
 
 with r1_c1:
     is_act = (st.session_state.current_tool == FEATURE_JOINER)
-    card_cls = "constellation-card orbiting" if is_act else "constellation-card"
+    card_cls = "studio-card active" if is_act else "studio-card"
     st.markdown(f"""
     <div class="{card_cls}">
-        <span class="cosmic-badge badge-supernova">MULTI-FORMAT</span>
-        <h4 style="margin: 4px 0 6px 0; color: #f8fafc;">📑 OmniMerge</h4>
-        <p style="font-size: 0.83rem; color: #94a3b8; margin: 0 0 10px 0; min-height: 44px;">
-            Join PDFs and images (JPG, PNG, WEBP, TIFF) into a unified PDF or image archive.
-        </p>
+        <span class="mono-tag">SYNTHESIS</span>
+        <div class="studio-card-title">DocMerge</div>
+        <p class="studio-card-desc">Join PDFs and images (JPG, PNG, WEBP, TIFF) into a unified PDF or image package.</p>
     </div>
     """, unsafe_allow_html=True)
-    st.button("✅ Active" if is_act else "👉 OmniMerge", key="btn_hub_joiner", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_JOINER,))
+    st.button("Active" if is_act else "Select DocMerge", key="btn_hub_joiner", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_JOINER,))
 
 with r1_c2:
     is_act = (st.session_state.current_tool == FEATURE_SPLITTER)
-    card_cls = "constellation-card orbiting" if is_act else "constellation-card"
+    card_cls = "studio-card active" if is_act else "studio-card"
     st.markdown(f"""
     <div class="{card_cls}">
-        <span class="cosmic-badge badge-comet">EXTRACTOR</span>
-        <h4 style="margin: 4px 0 6px 0; color: #f8fafc;">✂️ PageSlicer</h4>
-        <p style="font-size: 0.83rem; color: #94a3b8; margin: 0 0 10px 0; min-height: 44px;">
-            Divide multi-page PDFs into single-page files (ZIP) or extract custom page intervals.
-        </p>
+        <span class="mono-tag">SLICING</span>
+        <div class="studio-card-title">PageSlicer</div>
+        <p class="studio-card-desc">Divide multi-page PDFs into single-page files (ZIP) or extract custom page intervals.</p>
     </div>
     """, unsafe_allow_html=True)
-    st.button("✅ Active" if is_act else "👉 PageSlicer", key="btn_hub_splitter", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_SPLITTER,))
+    st.button("Active" if is_act else "Select PageSlicer", key="btn_hub_splitter", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_SPLITTER,))
 
 with r1_c3:
     is_act = (st.session_state.current_tool == FEATURE_ORGANIZER)
-    card_cls = "constellation-card orbiting" if is_act else "constellation-card"
+    card_cls = "studio-card active" if is_act else "studio-card"
     st.markdown(f"""
     <div class="{card_cls}">
-        <span class="cosmic-badge badge-forge">ORGANIZER</span>
-        <h4 style="margin: 4px 0 6px 0; color: #f8fafc;">🔄 PageForge</h4>
-        <p style="font-size: 0.83rem; color: #94a3b8; margin: 0 0 10px 0; min-height: 44px;">
-            Rotate pages, reorder sequences, delete unwanted pages, and stamp dynamic page numbers.
-        </p>
+        <span class="mono-tag">GEOMETRY</span>
+        <div class="studio-card-title">PageForge</div>
+        <p class="studio-card-desc">Rotate pages, reorder sequences, delete unwanted pages, and stamp dynamic numbers.</p>
     </div>
     """, unsafe_allow_html=True)
-    st.button("✅ Active" if is_act else "👉 PageForge", key="btn_hub_organizer", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_ORGANIZER,))
+    st.button("Active" if is_act else "Select PageForge", key="btn_hub_organizer", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_ORGANIZER,))
 
 with r1_c4:
     is_act = (st.session_state.current_tool == FEATURE_COMPRESSOR)
-    card_cls = "constellation-card orbiting" if is_act else "constellation-card"
+    card_cls = "studio-card active" if is_act else "studio-card"
     st.markdown(f"""
     <div class="{card_cls}">
-        <span class="cosmic-badge badge-gravity">OPTIMIZER</span>
-        <h4 style="margin: 4px 0 6px 0; color: #f8fafc;">🗜️ OptiCompress</h4>
-        <p style="font-size: 0.83rem; color: #94a3b8; margin: 0 0 10px 0; min-height: 44px;">
-            Compress PDFs & images down to exact target KB/MB or adjustable quality sliders.
-        </p>
+        <span class="mono-tag">OPTIMIZER</span>
+        <div class="studio-card-title">OptiCompress</div>
+        <p class="studio-card-desc">Compress PDFs & images down to exact target KB/MB or adjustable quality sliders.</p>
     </div>
     """, unsafe_allow_html=True)
-    st.button("✅ Active" if is_act else "👉 OptiCompress", key="btn_hub_comp", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_COMPRESSOR,))
+    st.button("Active" if is_act else "Select OptiCompress", key="btn_hub_comp", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_COMPRESSOR,))
 
 # Row 2: Security, Inspection & Comparison
-st.markdown("##### 🔐 Security, Inspection & Comparison")
+st.markdown("##### Security, Inspection & Comparison")
 r2_c1, r2_c2, r2_c3 = st.columns(3)
 
 with r2_c1:
     is_act = (st.session_state.current_tool == FEATURE_SECURITY)
-    card_cls = "constellation-card orbiting" if is_act else "constellation-card"
+    card_cls = "studio-card active" if is_act else "studio-card"
     st.markdown(f"""
     <div class="{card_cls}">
-        <span class="cosmic-badge badge-guard">SECURITY</span>
-        <h4 style="margin: 4px 0 6px 0; color: #f8fafc;">🔐 GuardPDF</h4>
-        <p style="font-size: 0.83rem; color: #94a3b8; margin: 0 0 10px 0; min-height: 44px;">
-            Password encryption, permissions, custom text/logo watermarking, and metadata privacy scrubbing.
-        </p>
+        <span class="mono-tag">PROTECTION</span>
+        <div class="studio-card-title">GuardPDF</div>
+        <p class="studio-card-desc">AES password encryption, unlock permissions, watermarking, and metadata privacy scrubbing.</p>
     </div>
     """, unsafe_allow_html=True)
-    st.button("✅ Active" if is_act else "👉 GuardPDF", key="btn_hub_security", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_SECURITY,))
+    st.button("Active" if is_act else "Select GuardPDF", key="btn_hub_security", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_SECURITY,))
 
 with r2_c2:
     is_act = (st.session_state.current_tool == FEATURE_DIFF)
-    card_cls = "constellation-card orbiting" if is_act else "constellation-card"
+    card_cls = "studio-card active" if is_act else "studio-card"
     st.markdown(f"""
     <div class="{card_cls}">
-        <span class="cosmic-badge badge-diff">PIXEL-DIFF</span>
-        <h4 style="margin: 4px 0 6px 0; color: #f8fafc;">⚖️ DiffVision</h4>
-        <p style="font-size: 0.83rem; color: #94a3b8; margin: 0 0 10px 0; min-height: 44px;">
-            Compare two PDF versions side-by-side with pixel diff highlights, metrics, and report exports.
-        </p>
+        <span class="mono-tag">COMPARISON</span>
+        <div class="studio-card-title">DiffVision</div>
+        <p class="studio-card-desc">Compare two PDF versions side-by-side with pixel diff highlights, metrics, and report exports.</p>
     </div>
     """, unsafe_allow_html=True)
-    st.button("✅ Active" if is_act else "👉 DiffVision", key="btn_hub_diff", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_DIFF,))
+    st.button("Active" if is_act else "Select DiffVision", key="btn_hub_diff", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_DIFF,))
 
 with r2_c3:
     is_act = (st.session_state.current_tool == FEATURE_EXTRACTOR)
-    card_cls = "constellation-card orbiting" if is_act else "constellation-card"
+    card_cls = "studio-card active" if is_act else "studio-card"
     st.markdown(f"""
     <div class="{card_cls}">
-        <span class="cosmic-badge badge-supernova">TEXT / OCR</span>
-        <h4 style="margin: 4px 0 6px 0; color: #f8fafc;">🔍 TextScope</h4>
-        <p style="font-size: 0.83rem; color: #94a3b8; margin: 0 0 10px 0; min-height: 44px;">
-            Extract digital text or run OCR on scanned documents; export to formatted Markdown and TXT.
-        </p>
+        <span class="mono-tag">EXTRACTION</span>
+        <div class="studio-card-title">TextScope</div>
+        <p class="studio-card-desc">Extract digital text or run OCR on scanned documents; export to formatted Markdown and TXT.</p>
     </div>
     """, unsafe_allow_html=True)
-    st.button("✅ Active" if is_act else "👉 TextScope", key="btn_hub_extractor", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_EXTRACTOR,))
+    st.button("Active" if is_act else "Select TextScope", key="btn_hub_extractor", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_EXTRACTOR,))
 
 # Row 3: Media, Audio & Publishing
-st.markdown("##### 🎨 Media, Audio & Publishing")
-r3_c1, r3_c2, r3_c3 = st.columns(3)
+st.markdown("##### Media, Audio & Typesetting")
+r3_c1, r3_c2, r3_c3, r3_c4 = st.columns(4)
 
 with r3_c1:
     is_act = (st.session_state.current_tool == FEATURE_RASTER)
-    card_cls = "constellation-card orbiting" if is_act else "constellation-card"
+    card_cls = "studio-card active" if is_act else "studio-card"
     st.markdown(f"""
     <div class="{card_cls}">
-        <span class="cosmic-badge badge-pixel">DPI-RASTER</span>
-        <h4 style="margin: 4px 0 6px 0; color: #f8fafc;">🖼️ PixelRender</h4>
-        <p style="font-size: 0.83rem; color: #94a3b8; margin: 0 0 10px 0; min-height: 44px;">
-            Export PDF pages into crisp PNG, JPEG, WEBP, or TIFF images with customizable DPI (72-300).
-        </p>
+        <span class="mono-tag">RASTERIZE</span>
+        <div class="studio-card-title">PixelRender</div>
+        <p class="studio-card-desc">Export PDF pages into crisp PNG, JPEG, WEBP, or TIFF images with customizable DPI (72-300).</p>
     </div>
     """, unsafe_allow_html=True)
-    st.button("✅ Active" if is_act else "👉 PixelRender", key="btn_hub_raster", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_RASTER,))
+    st.button("Active" if is_act else "Select PixelRender", key="btn_hub_raster", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_RASTER,))
 
 with r3_c2:
     is_act = (st.session_state.current_tool == FEATURE_AUDIO)
-    card_cls = "constellation-card orbiting" if is_act else "constellation-card"
+    card_cls = "studio-card active" if is_act else "studio-card"
     st.markdown(f"""
     <div class="{card_cls}">
-        <span class="cosmic-badge badge-audio">VOICE-AI</span>
-        <h4 style="margin: 4px 0 6px 0; color: #f8fafc;">🎧 AudioDoc</h4>
-        <p style="font-size: 0.83rem; color: #94a3b8; margin: 0 0 10px 0; min-height: 44px;">
-            Transform PDFs into spoken audiobooks; listen live in-browser or download high-fidelity MP3s.
-        </p>
+        <span class="mono-tag">NARRATION</span>
+        <div class="studio-card-title">AudioDoc</div>
+        <p class="studio-card-desc">Transform PDFs into spoken audiobooks; listen live in-browser or download high-fidelity MP3s.</p>
     </div>
     """, unsafe_allow_html=True)
-    st.button("✅ Active" if is_act else "👉 AudioDoc", key="btn_hub_audio", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_AUDIO,))
+    st.button("Active" if is_act else "Select AudioDoc", key="btn_hub_audio", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_AUDIO,))
 
 with r3_c3:
-    is_act = (st.session_state.current_tool == FEATURE_LATEX)
-    card_cls = "constellation-card orbiting" if is_act else "constellation-card"
-    st.markdown(f"""
-    <div class="{card_cls}">
-        <span class="cosmic-badge badge-scribe">DOCX / FORMULAS</span>
-        <h4 style="margin: 4px 0 6px 0; color: #f8fafc;">📝 TeXPublish</h4>
-        <p style="font-size: 0.83rem; color: #94a3b8; margin: 0 0 10px 0; min-height: 44px;">
-            Convert LaTeX to Word & PDF, render math formulas to 300 DPI PNG, and validate BibTeX.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
-    st.button("✅ Active" if is_act else "👉 TeXPublish", key="btn_hub_latex", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_LATEX,))
-
-# Row 4: Format Transformation & Renaming
-st.markdown("##### 🔄 Format Transformation & Renaming")
-r4_c1, r4_c2, r4_c3 = st.columns(3)
-with r4_c1:
     is_act = (st.session_state.current_tool == FEATURE_DOCMORPH)
-    card_cls = "constellation-card orbiting" if is_act else "constellation-card"
+    card_cls = "studio-card active" if is_act else "studio-card"
     st.markdown(f"""
     <div class="{card_cls}">
-        <span class="cosmic-badge badge-scribe">PDF ⇄ WORD</span>
-        <h4 style="margin: 4px 0 6px 0; color: #f8fafc;">🔄 OmniConvert</h4>
-        <p style="font-size: 0.83rem; color: #94a3b8; margin: 0 0 10px 0; min-height: 44px;">
-            Convert PDF to Word (.docx), Word to PDF, or PDF to PDF with custom real-time file renaming.
-        </p>
+        <span class="mono-tag">CONVERSION</span>
+        <div class="studio-card-title">DocConvert</div>
+        <p class="studio-card-desc">Convert PDF to Word (.docx), Word to PDF, or PDF to PDF with custom real-time file renaming.</p>
     </div>
     """, unsafe_allow_html=True)
-    st.button("✅ Active" if is_act else "👉 OmniConvert", key="btn_hub_docmorph", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_DOCMORPH,))
+    st.button("Active" if is_act else "Select DocConvert", key="btn_hub_docmorph", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_DOCMORPH,))
 
+with r3_c4:
+    is_act = (st.session_state.current_tool == FEATURE_LATEX)
+    card_cls = "studio-card active" if is_act else "studio-card"
+    st.markdown(f"""
+    <div class="{card_cls}">
+        <span class="mono-tag">TYPOGRAPHY</span>
+        <div class="studio-card-title">TeXPublish</div>
+        <p class="studio-card-desc">Convert LaTeX to Word & PDF, render math formulas to 300 DPI PNG, and validate BibTeX.</p>
+    </div>
+    """, unsafe_allow_html=True)
+    st.button("Active" if is_act else "Select TeXPublish", key="btn_hub_latex", type="primary" if is_act else "secondary", use_container_width=True, on_click=set_active_tool, args=(FEATURE_LATEX,))
 
 
 # ==============================================================================
 # TOOL SELECTOR DROPDOWN
 # ==============================================================================
 
-st.markdown("""
-<div class="mission-control-box">
-    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 700; color: #38bdf8; display: flex; align-items: center; gap: 8px;">
-            🎯 Active Tool Selector Dropdown
-        </span>
-        <span style="font-size: 0.75rem; color: #94a3b8;">
-            Select any tool from the suite
-        </span>
-    </div>
-</div>
-""", unsafe_allow_html=True)
-
 active_tool_selection = st.selectbox(
-    "Select Active Tool:",
+    "Active Document Engine:",
     options=ALL_FEATURES,
     key="current_tool",
-    label_visibility="collapsed"
 )
 
 
@@ -547,30 +476,30 @@ active_tool_selection = st.selectbox(
 # ==============================================================================
 
 with st.sidebar:
-    st.markdown("### 🛠️ SK OmniDoc Studio Pro")
-    st.caption("All-in-One 10-Tool Document Powerhouse")
-    st.info(f"**Currently Active**:\n{st.session_state.current_tool}")
+    st.markdown("### DOCstudioPro")
+    st.caption("Local Document & PDF Engineering Suite · v2.4")
+    st.info(f"**Active Engine**:\n{st.session_state.current_tool}")
 
     st.markdown("---")
-    st.markdown("#### ⚡ Quick Switcher")
+    st.markdown("#### Engine Switcher")
     tool_icons = {
-        FEATURE_JOINER: "📑 OmniMerge",
-        FEATURE_SPLITTER: "✂️ PageSlicer",
-        FEATURE_ORGANIZER: "🔄 PageForge",
-        FEATURE_SECURITY: "🔐 GuardPDF",
-        FEATURE_RASTER: "🖼️ PixelRender",
-        FEATURE_DIFF: "⚖️ DiffVision",
-        FEATURE_EXTRACTOR: "🔍 TextScope",
-        FEATURE_AUDIO: "🎧 AudioDoc",
-        FEATURE_COMPRESSOR: "🗜️ OptiCompress",
-        FEATURE_DOCMORPH: "🔄 OmniConvert",
-        FEATURE_LATEX: "📝 TeXPublish"
+        FEATURE_JOINER: "DocMerge",
+        FEATURE_SPLITTER: "PageSlicer",
+        FEATURE_ORGANIZER: "PageForge",
+        FEATURE_SECURITY: "GuardPDF",
+        FEATURE_RASTER: "PixelRender",
+        FEATURE_DIFF: "DiffVision",
+        FEATURE_EXTRACTOR: "TextScope",
+        FEATURE_AUDIO: "AudioDoc",
+        FEATURE_COMPRESSOR: "OptiCompress",
+        FEATURE_DOCMORPH: "DocConvert",
+        FEATURE_LATEX: "TeXPublish"
     }
     for feat in ALL_FEATURES:
         is_cur = (st.session_state.current_tool == feat)
         display_label = tool_icons.get(feat, feat)
         st.button(
-            f"{'👉 ' if is_cur else ''}{display_label}",
+            f"{'● ' if is_cur else ''}{display_label}",
             key=f"sidebar_btn_{feat[:10]}",
             type="primary" if is_cur else "secondary",
             use_container_width=True,
@@ -593,11 +522,11 @@ st.markdown("---")
 
 
 # ==============================================================================
-# TOOL 1: 📑 OMNIMERGE (MULTI-FILE JOINER & SYNTHESIZER)
+# TOOL 1: DOCMERGE (MULTI-FILE JOINER & SYNTHESIZER)
 # ==============================================================================
 
 if st.session_state.current_tool == FEATURE_JOINER:
-    st.header("🌌 Multi-File Joiner & Universal Document Synthesizer")
+    st.header("DocMerge · Multi-File Synthesizer")
     st.markdown(
         "Join **PDFs, JPEGs, PNGs, WEBPs, BMPs, or TIFFs** into a unified document or image package. "
         "Upload files individually or in batches, arrange their order, and **choose your preferred extraction format**."
@@ -606,10 +535,10 @@ if st.session_state.current_tool == FEATURE_JOINER:
     with st.container(border=True):
         up_h1, up_h2 = st.columns([3, 1])
         with up_h1:
-            st.markdown("#### 📥 Select or Drag Files to Join")
+            st.markdown("#### Select or Drag Files to Join")
             st.caption("Supports **PDF, JPEG, PNG, WEBP, TIFF, BMP** documents and images.")
         with up_h2:
-            if st.button("➕ Add More Files", key="btn_add_more_files_top", use_container_width=True):
+            if st.button("Add More Files", key="btn_add_more_files_top", use_container_width=True):
                 st.session_state.uploader_round += 1
                 st.rerun()
 
@@ -702,7 +631,7 @@ if st.session_state.current_tool == FEATURE_JOINER:
 
         ba1, ba2, _ = st.columns([2, 2, 4])
         with ba1:
-            if st.button("🔄 Reverse Order", use_container_width=True):
+            if st.button("Reverse Order", use_container_width=True):
                 queue.reverse()
                 st.rerun()
         with ba2:
@@ -713,7 +642,7 @@ if st.session_state.current_tool == FEATURE_JOINER:
                 st.rerun()
 
         st.markdown("---")
-        st.subheader("⚙️ Extraction & Export Settings")
+        st.subheader("Extraction & Export Settings")
         with st.container(border=True):
             s1, s2 = st.columns(2)
             with s1:
@@ -748,7 +677,7 @@ if st.session_state.current_tool == FEATURE_JOINER:
         if len(queue) < 2:
             st.warning("⚠️ At least **2 files** (PDFs or Images) are required in the queue to perform a join.")
         else:
-            if st.button("🚀 Join & Extract Files Now", type="primary", use_container_width=True):
+            if st.button("Join & Extract Files Now", type="primary", use_container_width=True):
                 try:
                     with st.spinner(f"Joining {len(queue)} files and compiling into {fmt_code}..."):
                         merge_res = merge_files(
@@ -766,7 +695,7 @@ if st.session_state.current_tool == FEATURE_JOINER:
         if st.session_state.joiner_result is not None:
             res = st.session_state.joiner_result
             st.markdown("---")
-            st.subheader(f"🎉 Synthesized Output Ready ({res['format']})")
+            st.subheader(f"Synthesized Output Ready ({res['format']})")
             with st.container(border=True):
                 r1, r2, r3, r4 = st.columns(4)
                 with r1:
@@ -812,7 +741,7 @@ if st.session_state.current_tool == FEATURE_JOINER:
 # ==============================================================================
 
 elif st.session_state.current_tool == FEATURE_SPLITTER:
-    st.header("✂️ PageSlicer — PDF Page Splitter & Range Extractor")
+    st.header("PageSlicer · Page Splitter & Range Extractor")
     st.markdown("Divide multi-page PDFs into single-page files (individual or ZIP) or extract specific page ranges.")
 
     uploaded_pdf = st.file_uploader("Upload PDF Document", type=["pdf"], key="direct_pdf_uploader")
@@ -838,7 +767,7 @@ elif st.session_state.current_tool == FEATURE_SPLITTER:
                 st.subheader("1. Single Page Splitter")
                 st.write(f"Split **{total_pages}-page** PDF into **{total_pages} individual single-page PDF documents**.")
 
-                if st.button("✂️ Split PDF into Single Pages", type="primary", use_container_width=True):
+                if st.button("Split PDF into Single Pages", type="primary", use_container_width=True):
                     with st.spinner("Splitting PDF pages..."):
                         split_res = split_pdf_to_single_pages(pdf_bytes, base_filename=pdf_name)
                     st.success(f"Successfully divided into {total_pages} single-page PDFs!")
@@ -879,7 +808,7 @@ elif st.session_state.current_tool == FEATURE_SPLITTER:
                     selected_count = to_page - from_page + 1
                     st.info(f"Extracting **{selected_count} page(s)** (Page {from_page} through Page {to_page} of {total_pages} total).")
 
-                    if st.button(f"✂️ Extract Pages {from_page} to {to_page}", type="primary", use_container_width=True):
+                    if st.button(f"Extract Pages {from_page} to {to_page}", type="primary", use_container_width=True):
                         with st.spinner(f"Extracting pages {from_page} to {to_page}..."):
                             ext_res = extract_pdf_pages(pdf_bytes, start_page=from_page, end_page=to_page, base_filename=pdf_name)
                         st.success(f"Successfully extracted {selected_count} page(s)!")
@@ -901,7 +830,7 @@ elif st.session_state.current_tool == FEATURE_SPLITTER:
 # ==============================================================================
 
 elif st.session_state.current_tool == FEATURE_ORGANIZER:
-    st.header("🔄 PageForge — Rotate, Reorder & Dynamic Numbering")
+    st.header("PageForge · Page Geometry & Organization")
     st.markdown("Rotate upside-down pages, customize reading sequences, delete unwanted sheets, or stamp clean page numbers.")
 
     up_organizer_pdf = st.file_uploader("Upload PDF Document to Organize", type=["pdf"], key="forge_uploader")
@@ -954,7 +883,7 @@ elif st.session_state.current_tool == FEATURE_ORGANIZER:
             elif "Custom" in target_mode:
                 mode_key = "custom"
 
-            if st.button("🚀 Apply Page Rotation", type="primary", use_container_width=True):
+            if st.button("Apply Page Rotation", type="primary", use_container_width=True):
                 try:
                     with st.spinner("Rotating pages..."):
                         rotated_bytes = rotate_pdf_pages(org_bytes, angle_deg, target_mode=mode_key, custom_pages_str=custom_pages)
@@ -987,7 +916,7 @@ elif st.session_state.current_tool == FEATURE_ORGANIZER:
             )
             rev_flag = st.checkbox("🔄 Reverse Document (flip entire page order)", value=False)
 
-            if st.button("🚀 Reorder & Clean Document", type="primary", use_container_width=True):
+            if st.button("Reorder & Clean Document", type="primary", use_container_width=True):
                 try:
                     with st.spinner("Processing page order..."):
                         reordered_bytes = reorder_and_delete_pages(
@@ -1059,7 +988,7 @@ elif st.session_state.current_tool == FEATURE_ORGANIZER:
             with c_margin:
                 margin_pt = st.slider("Page Margin (Points):", min_value=15, max_value=60, value=30)
 
-            if st.button("🚀 Stamp Page Numbers Now", type="primary", use_container_width=True):
+            if st.button("Stamp Page Numbers Now", type="primary", use_container_width=True):
                 try:
                     with st.spinner("Stamping page numbers..."):
                         numbered_bytes = add_page_numbers(
@@ -1087,7 +1016,7 @@ elif st.session_state.current_tool == FEATURE_ORGANIZER:
 # ==============================================================================
 
 elif st.session_state.current_tool == FEATURE_SECURITY:
-    st.header("🔐 GuardPDF — Security, Watermark & Privacy Suite")
+    st.header("GuardPDF · Security, Watermark & Privacy")
     st.markdown("Password protect, decrypt, apply text/logo watermarks, and scrub identifying metadata from documents.")
 
     sec_file = st.file_uploader("Upload PDF Document to Secure", type=["pdf"], key="guard_uploader")
@@ -1214,7 +1143,7 @@ elif st.session_state.current_tool == FEATURE_SECURITY:
                         }
                         chosen_rgb = color_map.get(wm_color_choice, (0.5, 0.5, 0.5))
 
-                    if st.button("🚀 Apply Text Watermark", type="primary", use_container_width=True):
+                    if st.button("Apply Text Watermark", type="primary", use_container_width=True):
                         try:
                             with st.spinner("Applying text watermark..."):
                                 wm_bytes = watermark_pdf(
@@ -1241,7 +1170,7 @@ elif st.session_state.current_tool == FEATURE_SECURITY:
                 else:
                     up_logo = st.file_uploader("Upload Watermark Logo / Image (PNG / JPEG):", type=["png", "jpg", "jpeg"])
                     logo_opacity = st.slider("Logo Opacity:", min_value=0.05, max_value=1.0, value=0.3, step=0.05)
-                    if up_logo and st.button("🚀 Apply Image Watermark", type="primary", use_container_width=True):
+                    if up_logo and st.button("Apply Image Watermark", type="primary", use_container_width=True):
                         try:
                             with st.spinner("Overlaying watermark image..."):
                                 wm_bytes = watermark_pdf(sec_bytes, image_bytes=up_logo.read(), opacity=logo_opacity)
@@ -1306,7 +1235,7 @@ elif st.session_state.current_tool == FEATURE_SECURITY:
 # ==============================================================================
 
 elif st.session_state.current_tool == FEATURE_RASTER:
-    st.header("🖼️ PixelRender — Dedicated High-Res PDF to Images")
+    st.header("PixelRender · High-Resolution PDF to Images")
     st.markdown("Convert every page of a PDF document into crystal-clear images with custom DPI resolutions.")
 
     rast_file = st.file_uploader("Upload PDF Document to Rasterize", type=["pdf"], key="raster_uploader")
@@ -1350,7 +1279,7 @@ elif st.session_state.current_tool == FEATURE_RASTER:
                     qual_slider = 90
                     st.caption("Lossless encoding active.")
 
-        if st.button("🚀 Render All Pages to Images", type="primary", use_container_width=True):
+        if st.button("Render All Pages to Images", type="primary", use_container_width=True):
             try:
                 with st.spinner(f"Rasterizing {total_p} pages at {dpi_preset} DPI into {fmt_code}..."):
                     raster_res = convert_pdf_to_images(
@@ -1368,7 +1297,7 @@ elif st.session_state.current_tool == FEATURE_RASTER:
         if "raster_result" in st.session_state and st.session_state.raster_result:
             res = st.session_state.raster_result
             st.markdown("---")
-            st.subheader("📦 Rendered Image Gallery & Downloads")
+            st.subheader("Rendered Image Gallery & Downloads")
 
             st.download_button(
                 label=f"⬇️ Download All {res['total_pages']} Pages as ZIP ({format_size(res['zip_size_bytes'])})",
@@ -1401,7 +1330,7 @@ elif st.session_state.current_tool == FEATURE_RASTER:
 # ==============================================================================
 
 elif st.session_state.current_tool == FEATURE_DIFF:
-    st.header("⚖️ DiffVision — Visual PDF Comparator & Diff Engine")
+    st.header("DiffVision · Visual PDF Comparator")
     st.markdown("Compare two PDF versions side-by-side: detect changes, shifted equations, and layout edits with pixel-level precision.")
 
     col_up_a, col_up_b = st.columns(2)
@@ -1432,7 +1361,7 @@ elif st.session_state.current_tool == FEATURE_DIFF:
         with col_res:
             diff_dpi = st.select_slider("Comparison Resolution (DPI):", options=[100, 150, 200], value=150)
 
-        if st.button("🔍 Run Visual Comparison Now", type="primary", use_container_width=True):
+        if st.button("Run Visual Comparison Now", type="primary", use_container_width=True):
             try:
                 with st.spinner("Analyzing document differences across pages..."):
                     diff_res = compare_pdfs(bytes_a, bytes_b, dpi=diff_dpi, threshold=diff_sens)
@@ -1444,7 +1373,7 @@ elif st.session_state.current_tool == FEATURE_DIFF:
         if "diff_result" in st.session_state and st.session_state.diff_result:
             res = st.session_state.diff_result
             st.markdown("---")
-            st.subheader("📊 Visual Diff Results & Inspection")
+            st.subheader("Visual Diff Results & Inspection")
 
             with st.container(border=True):
                 r1, r2, r3 = st.columns(3)
@@ -1474,7 +1403,7 @@ elif st.session_state.current_tool == FEATURE_DIFF:
 # ==============================================================================
 
 elif st.session_state.current_tool == FEATURE_EXTRACTOR:
-    st.header("🔍 TextScope — Text, Table & OCR Extraction Studio")
+    st.header("TextScope · Text, Table & OCR Extraction")
     st.markdown("Extract raw text, analyze reading telemetry, or run OCR on scanned documents; export to Markdown and TXT.")
 
     ocr_ready, ocr_msg = check_ocr_availability()
@@ -1500,7 +1429,7 @@ elif st.session_state.current_tool == FEATURE_EXTRACTOR:
         if "OCR" in strategy and not ocr_ready:
             st.warning(f"⚠️ {ocr_msg} Using digital extraction is recommended unless Tesseract OCR binary is installed.")
 
-        if st.button("🚀 Extract Text Now", type="primary", use_container_width=True):
+        if st.button("Extract Text Now", type="primary", use_container_width=True):
             try:
                 with st.spinner("Extracting text and telemetry..."):
                     if "OCR" in strategy and ocr_ready:
@@ -1515,7 +1444,7 @@ elif st.session_state.current_tool == FEATURE_EXTRACTOR:
         if "extractor_result" in st.session_state and st.session_state.extractor_result:
             res = st.session_state.extractor_result
             st.markdown("---")
-            st.subheader("📊 Document Telemetry")
+            st.subheader("Document Telemetry")
 
             with st.container(border=True):
                 t1, t2, t3, t4 = st.columns(4)
@@ -1552,7 +1481,7 @@ elif st.session_state.current_tool == FEATURE_EXTRACTOR:
 # ==============================================================================
 
 elif st.session_state.current_tool == FEATURE_AUDIO:
-    st.header("🎧 AudioDoc — PDF Voice & Narration Audiobook Studio")
+    st.header("AudioDoc · PDF Voice Narration")
     st.markdown("Convert research papers, articles, and textbooks into spoken audiobooks. Listen live or download MP3 files.")
 
     audio_file = st.file_uploader("Upload PDF Document to Narrate", type=["pdf"], key="audio_uploader")
@@ -1610,7 +1539,7 @@ elif st.session_state.current_tool == FEATURE_AUDIO:
             res = st.session_state.audio_result
             txt_info = res["text_info"]
             st.markdown("---")
-            st.subheader("🔊 Listen to Audio Narration")
+            st.subheader("Listen to Audio Narration")
 
             with st.container(border=True):
                 m1, m2, m3 = st.columns(3)
@@ -1639,7 +1568,7 @@ elif st.session_state.current_tool == FEATURE_AUDIO:
 # ==============================================================================
 
 elif st.session_state.current_tool == FEATURE_COMPRESSOR:
-    st.header("🗜️ OptiCompress — Smart File Compressor")
+    st.header("OptiCompress · Lossless & Visual Compressor")
     st.markdown("Compress **PDFs, Images (JPEG, PNG, WEBP, TIFF, BMP)** to any target file size (KB / MB) or visual quality level.")
 
     uploaded_comp_file = st.file_uploader("Upload File to Compress (PDF, Image, Document)", key="universal_compressor_uploader")
@@ -1659,7 +1588,7 @@ elif st.session_state.current_tool == FEATURE_COMPRESSOR:
             info_col3.metric("🏷️ Detected Format", file_ext if file_ext else "UNKNOWN")
 
         st.markdown("---")
-        st.subheader("⚙️ Compression Settings & Controls")
+        st.subheader("Compression Settings & Controls")
 
         mode = st.radio("Select Compression Strategy:", ["Target Quality (%)", "Target File Size (KB / MB)"], horizontal=True, key="comp_mode_selector")
 
@@ -1674,15 +1603,15 @@ elif st.session_state.current_tool == FEATURE_COMPRESSOR:
                     st.session_state["quality_slider_val"] = 20
                     st.session_state["quality_box_val"] = 20
             with preset_cols[1]:
-                if st.button("⚖️ Balanced (60%)", use_container_width=True):
+                if st.button("Balanced (60%)", use_container_width=True):
                     st.session_state["quality_slider_val"] = 60
                     st.session_state["quality_box_val"] = 60
             with preset_cols[2]:
-                if st.button("✨ High Quality (85%)", use_container_width=True):
+                if st.button("High Quality (85%)", use_container_width=True):
                     st.session_state["quality_slider_val"] = 85
                     st.session_state["quality_box_val"] = 85
             with preset_cols[3]:
-                if st.button("🔄 Reset (65%)", use_container_width=True):
+                if st.button("Reset (65%)", use_container_width=True):
                     st.session_state["quality_slider_val"] = 65
                     st.session_state["quality_box_val"] = 65
 
@@ -1754,7 +1683,7 @@ elif st.session_state.current_tool == FEATURE_COMPRESSOR:
                     output_format_opt = "JPEG"
 
         st.markdown("---")
-        if st.button("🗜️ Compress File Now", type="primary", use_container_width=True):
+        if st.button("Compress File Now", type="primary", use_container_width=True):
             try:
                 with st.spinner("Optimizing and compressing file..."):
                     comp_res = compress_file(file_source=file_bytes, filename=file_name, quality=target_quality, target_size_kb=target_size_kb_arg, output_format=output_format_opt)
@@ -1797,7 +1726,7 @@ elif st.session_state.current_tool == FEATURE_COMPRESSOR:
 # ==============================================================================
 
 elif st.session_state.current_tool == FEATURE_LATEX:
-    st.header("📝 TeXPublish — LaTeX Document & Equation Studio")
+    st.header("TeXPublish · LaTeX Document & Equation Studio")
     st.markdown("Compile LaTeX documents into Word (`.docx`) & PDF, render math formulas into crisp 300 DPI PNGs, and validate BibTeX.")
 
     tex_tab1, tex_tab2, tex_tab3 = st.tabs([
@@ -1838,7 +1767,7 @@ elif st.session_state.current_tool == FEATURE_LATEX:
 
         col1, col2 = st.columns(2)
         with col1:
-            if st.button("🚀 Generate DOCX Document", type="primary", use_container_width=True):
+            if st.button("Generate DOCX Document", type="primary", use_container_width=True):
                 if not latex_content.strip():
                     st.warning("Please enter or upload LaTeX content first.")
                 else:
@@ -1887,7 +1816,7 @@ elif st.session_state.current_tool == FEATURE_LATEX:
 
     # Tab 2: Math Formula Studio
     with tex_tab2:
-        st.subheader("🧮 Math Formula Studio & Image Renderer")
+        st.subheader("Math Formula Studio & Image Renderer")
         st.caption("Write or select math formulas, preview them live, and export crisp 300 DPI PNGs for Word or PowerPoint.")
 
         st.markdown("##### 📚 Quick Insert Formula Templates")
@@ -1915,7 +1844,7 @@ elif st.session_state.current_tool == FEATURE_LATEX:
         with col_opts2:
             eq_trans = st.checkbox("Transparent Background (PNG)", value=True)
 
-        if st.button("🖼️ Render Formula as 300 DPI PNG", type="primary", use_container_width=True):
+        if st.button("Render Formula as 300 DPI PNG", type="primary", use_container_width=True):
             if not MATPLOTLIB_AVAILABLE:
                 st.error("matplotlib is required to render formula images.")
             else:
@@ -1945,7 +1874,7 @@ elif st.session_state.current_tool == FEATURE_LATEX:
 
     # Tab 3: BibTeX Citation Assistant
     with tex_tab3:
-        st.subheader("📚 BibTeX Citation Formatter & Validator")
+        st.subheader("BibTeX Citation Formatter & Validator")
         st.caption("Validate citation entries, detect missing recommended fields, and beautify indentation.")
 
         sample_bib = """@article{einstein1905photoelectric,
@@ -1958,7 +1887,7 @@ elif st.session_state.current_tool == FEATURE_LATEX:
 }"""
         bib_input = st.text_area("Paste BibTeX Entry:", value=sample_bib, height=180)
 
-        if st.button("🔍 Validate & Beautify BibTeX", type="primary", use_container_width=True):
+        if st.button("Validate & Beautify BibTeX", type="primary", use_container_width=True):
             bib_res = validate_bibtex_entry(bib_input)
             if not bib_res["valid"]:
                 st.error(f"⚠️ BibTeX Syntax Error: {bib_res['error']}")
@@ -1972,11 +1901,11 @@ elif st.session_state.current_tool == FEATURE_LATEX:
 
 
 # ==============================================================================
-# TOOL 11: 🔄 OMNICONVERT (UNIVERSAL PDF ⇄ WORD & PDF RENAMER)
+# TOOL 11: DOCCONVERT (UNIVERSAL PDF ⇄ WORD & PDF RENAMER)
 # ==============================================================================
 
 if st.session_state.current_tool == FEATURE_DOCMORPH:
-    st.header("🔄 OmniConvert: Universal Document Converter & Renamer")
+    st.header("DocConvert · Universal Document Converter & Renamer")
     st.markdown(
         "Convert **PDF documents to editable Microsoft Word (`.docx`)**, **Word documents to PDF**, "
         "or **re-process & sanitize PDFs** with real-time **custom file renaming**."
@@ -2023,7 +1952,7 @@ if st.session_state.current_tool == FEATURE_DOCMORPH:
         if uploaded_file:
             orig_base = os.path.splitext(uploaded_file.name)[0]
             st.markdown("---")
-            st.markdown("#### ✏️ Custom Output File Name")
+            st.markdown("#### Custom Output File Name")
             st.caption("Rename the output file as desired. The system automatically preserves the correct extension.")
 
             default_name = f"{orig_base}_converted" if "Same" not in conv_mode else f"{orig_base}_clean"
@@ -2040,7 +1969,7 @@ if st.session_state.current_tool == FEATURE_DOCMORPH:
             effective_name = sanitize_filename(user_rename, default_name=default_name, target_ext=target_ext)
             st.info(f"💾 File will download as: **`{effective_name}`**")
 
-            if st.button("🚀 Process & Convert Document", type="primary", use_container_width=True):
+            if st.button("Process & Convert Document", type="primary", use_container_width=True):
                 try:
                     with st.spinner("Processing document conversion..."):
                         file_bytes = uploaded_file.getvalue()
@@ -2079,7 +2008,7 @@ if st.session_state.current_tool == FEATURE_DOCMORPH:
                                 pass
                             mime_type = "application/pdf"
 
-                        st.session_state.omni_conv_result = {
+                        st.session_state.doc_conv_result = {
                             "data": result_bytes,
                             "filename": effective_name,
                             "mime": mime_type
@@ -2088,14 +2017,14 @@ if st.session_state.current_tool == FEATURE_DOCMORPH:
                 except Exception as e:
                     st.error(f"Conversion failed: {e}")
 
-        if "omni_conv_result" in st.session_state and st.session_state.omni_conv_result:
-            res = st.session_state.omni_conv_result
+        if "doc_conv_result" in st.session_state and st.session_state.doc_conv_result:
+            res = st.session_state.doc_conv_result
             st.markdown("---")
             with st.container(border=True):
-                st.subheader("📥 Download Converted Document")
+                st.subheader("Download Converted Document")
                 st.write(f"**Filename:** `{res['filename']}` | **Size:** {len(res['data']) / 1024:.1f} KB")
                 st.download_button(
-                    label=f"⬇️ Download {res['filename']}",
+                    label=f"Download {res['filename']}",
                     data=res["data"],
                     file_name=res["filename"],
                     mime=res["mime"],
