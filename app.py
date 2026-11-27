@@ -62,7 +62,7 @@ from latex_studio import (
 # ==============================================================================
 
 st.set_page_config(
-    page_title="SK OmniDoc Studio Pro — Document & PDF Power Suite",
+    page_title="DOCstudioPro — Document & PDF Power Suite",
     page_icon="📑",
     layout="wide",
     initial_sidebar_state="expanded"

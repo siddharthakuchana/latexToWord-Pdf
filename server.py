@@ -1,6 +1,6 @@
 """
-FastAPI Backend Server for OmniDoc Studio Pro.
-Exposes all 10 document-processing tools as REST API endpoints.
+FastAPI Backend Server for DOCstudioPro.
+Exposes all 11 document-processing tools as REST API endpoints.
 """
 
 import io
@@ -34,9 +34,9 @@ from latex_studio import (
 )
 
 app = FastAPI(
-    title="OmniDoc Studio Pro API",
-    description="10-in-1 Document & PDF Power Suite Backend",
-    version="2.0.0"
+    title="DOCstudioPro API",
+    description="11-in-1 Document & PDF Engineering Suite Backend",
+    version="2.4.0"
 )
 
 app.add_middleware(

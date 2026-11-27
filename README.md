@@ -1,6 +1,6 @@
-# OmniDoc Studio Pro 📑⚡
+# DOCstudioPro — Document & PDF Engineering Suite
 
-A modern, professional 11-in-1 document and PDF power suite designed to **synthesize multi-format documents**, **convert PDF to Word (.docx) & vice versa with file renaming**, **split & slice page ranges**, **rotate & reorganize pages**, **encrypt & watermark**, **render high-resolution images**, **compare visual diffs**, **extract text & OCR**, **generate audiobooks**, **compress files to exact target sizes**, and **compile LaTeX documents into editable Microsoft Word (`.docx`) and publication-ready PDFs**.
+A modern, instrument-grade 11-in-1 document and PDF engineering workstation designed to **synthesize multi-format documents**, **convert PDF to Word (.docx) & vice versa with real-time file renaming**, **split & slice page ranges**, **rotate & reorganize pages**, **encrypt & watermark**, **render high-resolution images**, **compare visual diffs**, **extract text & OCR**, **generate audiobooks**, **compress files to exact target sizes**, and **compile LaTeX documents into editable Microsoft Word (`.docx`) and publication-ready PDFs**. Built with strict local-first privacy (zero cloud leakage) and following the unslop design philosophy.
 
 ---
 
@@ -8,7 +8,7 @@ A modern, professional 11-in-1 document and PDF power suite designed to **synthe
 
 | Tool | Codename | Purpose | Supported Formats |
 | :--- | :--- | :--- | :--- |
-| 1. **Universal File Merger** | 📑 **OmniMerge** | Join and synthesize multi-page PDFs and images in any custom order with bookmarks | PDF, PNG, JPG, WEBP, TIFF, BMP |
+| 1. **Universal File Merger** | 📑 **DocMerge** | Join and synthesize multi-page PDFs and images in any custom order with bookmarks | PDF, PNG, JPG, WEBP, TIFF, BMP |
 | 2. **Page Splitter & Slicer** | ✂️ **PageSlicer** | Divide PDFs into single pages or slice out specific start-end intervals | PDF (ZIP / single pages) |
 | 3. **Page Organizer & Numbers** | 🔄 **PageForge** | Rotate pages (90°/180°/270°), reorder sequences, delete pages, and stamp dynamic headers/footers | PDF |
 | 4. **Security & Watermarking** | 🔐 **GuardPDF** | 128-bit AES password encryption, permissions, custom text/logo watermarking, & privacy metadata scrubbing | PDF |
@@ -17,14 +17,14 @@ A modern, professional 11-in-1 document and PDF power suite designed to **synthe
 | 7. **OCR & Text Extraction** | 🔍 **TextScope** | Extract digital text or run OCR on scanned pages with reading telemetry; export to Markdown & TXT | PDF → MD, TXT |
 | 8. **Audiobook Voice Reader** | 🎧 **AudioDoc** | Synthesize natural voice audiobooks from PDF text with multiple accents and speeds | PDF → MP3 |
 | 9. **Smart File Compressor** | 🗜️ **OptiCompress** | Compress PDFs and images to exact target KB/MB sizes or visual quality sliders | PDF, JPEG, PNG, WEBP, TIFF, BMP |
-| 10. **Universal Document Converter** | 🔄 **OmniConvert** | Convert PDF to Word (.docx), Word to PDF (vice versa), or same PDF to PDF with custom real-time file renaming | PDF ⇄ DOCX, PDF → PDF |
+| 10. **Universal Document Converter** | 🔄 **DocConvert** | Convert PDF to Word (.docx), Word to PDF (vice versa), or same PDF to PDF with custom real-time file renaming | PDF ⇄ DOCX, PDF → PDF |
 | 11. **LaTeX & Math Studio** | 📝 **TeXPublish** | Compile LaTeX to Word & PDF, render math formulas to 300 DPI PNG, and validate BibTeX | `.tex` / text → DOCX, PDF, PNG |
 
 ---
 
 ## 🌟 Key Features
 
-### 📑 1. OmniMerge: Universal Multi-File Joiner & Synthesizer
+### 📑 1. DocMerge: Universal Multi-File Joiner & Synthesizer
 * **Universal File Support**: Upload and join **PDFs, JPEGs, PNGs, WEBPs, BMPs, and TIFFs** in any sequence.
 * **Incremental Batch Uploading**: Select files, then click **➕ Add More Files** at any time to append additional documents without losing existing items.
 * **Flexible Extraction & Export Formats**:
