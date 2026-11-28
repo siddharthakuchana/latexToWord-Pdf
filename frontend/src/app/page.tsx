@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import FlexCarousel, { CarouselItem } from '@/components/FlexCarousel';
 import ToolWorkspace from '@/components/ToolWorkspaces';
 import DownloadModal from '@/components/DownloadModal';
@@ -18,6 +18,7 @@ import {
   AlertCircle,
   ExternalLink,
   ChevronUp,
+  ChevronDown,
 } from 'lucide-react';
 
 const TOOLS: CarouselItem[] = [
@@ -41,6 +42,18 @@ export default function Home() {
   const [isDownloadOpen, setIsDownloadOpen] = useState(false);
   const [downloadTab, setDownloadTab] = useState<'desktop' | 'mobile'>('desktop');
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [iosDropdownOpen, setIosDropdownOpen] = useState(false);
+  const iosDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (iosDropdownRef.current && !iosDropdownRef.current.contains(e.target as Node)) {
+        setIosDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   useEffect(() => {
     // Read query parameter (?tool=...) safely on client
@@ -90,6 +103,70 @@ export default function Home() {
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3">
+          {/* Apple iOS-Style Engine Dropdown Selector */}
+          <div className="relative" ref={iosDropdownRef}>
+            <button
+              onClick={() => setIosDropdownOpen(!iosDropdownOpen)}
+              className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#202023]/90 hover:bg-[#28282c] border border-white/12 text-xs font-medium text-white transition-all shadow-md active:scale-95"
+              aria-expanded={iosDropdownOpen}
+            >
+              <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="font-semibold text-white">{currentToolObj.name}</span>
+              <span className="text-[10px] font-mono text-zinc-400 hidden sm:inline">{currentToolObj.tag}</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 text-zinc-400 transition-transform duration-200 ${
+                  iosDropdownOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            {/* Apple iOS Frosted Dropdown Sheet */}
+            {iosDropdownOpen && (
+              <div className="absolute right-0 top-full mt-2 w-72 sm:w-80 rounded-2xl bg-[#1c1c1f]/95 backdrop-blur-2xl border border-white/15 shadow-2xl shadow-black/90 p-2 z-50 animate-fadeIn">
+                <div className="px-3 py-2 border-b border-white/[0.08] flex items-center justify-between">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">
+                    Apple iOS Engine Hub
+                  </span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    11 Ready
+                  </span>
+                </div>
+
+                <div className="max-h-72 overflow-y-auto p-1 space-y-1">
+                  {TOOLS.map((t) => (
+                    <button
+                      key={t.id}
+                      onClick={() => {
+                        setActiveTool(t.id);
+                        setIosDropdownOpen(false);
+                      }}
+                      className={`w-full p-2 rounded-xl flex items-center justify-between text-left transition-colors ${
+                        activeTool === t.id
+                          ? 'bg-emerald-500/15 border border-emerald-500/30 text-white font-medium'
+                          : 'hover:bg-white/[0.06] text-zinc-300'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <div
+                          className={`w-2 h-2 rounded-full ${
+                            activeTool === t.id ? 'bg-emerald-400' : 'bg-zinc-600'
+                          }`}
+                        />
+                        <div>
+                          <div className="text-xs font-semibold leading-tight">{t.name}</div>
+                          <div className="text-[10px] text-zinc-400 line-clamp-1">{t.desc}</div>
+                        </div>
+                      </div>
+                      <span className="text-[9px] font-mono text-zinc-500 uppercase shrink-0 pl-2">
+                        {t.tag}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
           {/* Download Apps Trigger Button */}
           <button
             onClick={() => handleOpenDownload('desktop')}
