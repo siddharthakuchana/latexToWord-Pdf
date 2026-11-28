@@ -124,6 +124,7 @@ pip install -r requirements.txt
 
 1. **Start the FastAPI Backend Server** (Port 8000):
 ```bash
+cd backend
 python server.py
 # or: uvicorn server:app --reload --port 8000
 ```
