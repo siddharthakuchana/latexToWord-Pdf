@@ -3,8 +3,11 @@ FastAPI Backend Server for DOCstudioPro.
 Exposes all 11 document-processing tools as REST API endpoints.
 """
 
-import io
 import os
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["OMP_NUM_THREADS"] = "1"
+import io
 import base64
 import tempfile
 from typing import Optional
@@ -41,7 +44,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import FileDropZone from '../FileDropZone';
-import { uploadFile, downloadFromResponse } from '@/lib/api';
+import { uploadFile, downloadFromResponse, API_BASE } from '@/lib/api';
 import { Scissors } from 'lucide-react';
 
 interface WorkspaceProps {
@@ -25,7 +25,7 @@ export default function PageSlicerWorkspace({ setLoading, loading, setError, set
       try {
         const formData = new FormData();
         formData.append('file', files[0]);
-        const res = await fetch('http://localhost:8000/api/splitter/info', {
+        const res = await fetch(`${API_BASE}/api/splitter/info`, {
           method: 'POST',
           body: formData,
         });
