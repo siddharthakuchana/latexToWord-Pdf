@@ -1,0 +1,8 @@
+# Vercel Deployment Ignore
+app.py
+requirements-desktop.txt
+tests/
+scratch/
+.streamlit/
+*.bat
+*.sh

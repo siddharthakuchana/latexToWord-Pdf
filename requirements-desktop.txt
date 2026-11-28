@@ -1,0 +1,7 @@
+# DOCstudioPro — Desktop Local Workbench Dependencies
+# Includes Streamlit GUI, Matplotlib formula renderer, OCR bindings, and Word COM automation.
+-r requirements.txt
+streamlit>=1.40.0
+matplotlib>=3.9.0
+docx2pdf>=0.1.8; sys_platform == 'win32' or sys_platform == 'darwin'
+pytesseract>=0.3.10
