@@ -8,5 +8,7 @@ borderColor = "rgba(255, 255, 255, 0.08)"
 font = "sans-serif"
 
 [server]
-headless = true
+address = "0.0.0.0"
+port = 8501
+headless = false
 runOnSave = true
