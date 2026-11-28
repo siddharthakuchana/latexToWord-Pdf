@@ -7,6 +7,10 @@ Compares two versions of a PDF document (v1 vs v2) side-by-side:
 - Exports diff inspection report packages (ZIP)
 """
 
+import os
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["OMP_NUM_THREADS"] = "1"
 import io
 import zipfile
 from typing import List, Dict, Any, Tuple
