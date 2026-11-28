@@ -1,0 +1,17 @@
+{
+  "name": "DOCstudioPro — Document & PDF Engineering Suite",
+  "short_name": "DOCstudioPro",
+  "description": "High-performance document synthesis, PDF geometry, OCR, conversion, and security workstation.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#141415",
+  "theme_color": "#141415",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/file.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

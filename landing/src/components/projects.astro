@@ -200,10 +200,10 @@ const engines: Engine[] = [
                 {engine.inputs} ➔ {engine.outputs}
               </div>
               <a
-                href="#launch"
-                class="inline-flex items-center gap-1 text-white hover:text-emerald-400 transition-colors font-medium"
+                href={`http://localhost:3000/?tool=${engine.id}`}
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-400 hover:text-black text-emerald-400 border border-emerald-500/20 transition-all font-medium text-xs shadow-sm"
               >
-                <span>Run</span>
+                <span>Launch Web Engine</span>
                 <span>→</span>
               </a>
             </div>

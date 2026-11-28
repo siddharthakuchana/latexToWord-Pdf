@@ -8,8 +8,7 @@ const navItems: NavItem[] = [
   { label: "Overview", href: "#home" },
   { label: "11 Engines", href: "#engines" },
   { label: "Architecture", href: "#architecture" },
-  { label: "Telemetry", href: "#telemetry" },
-  { label: "Launch", href: "#launch" },
+  { label: "Download Apps", href: "#launch" },
 ];
 ---
 
@@ -60,10 +59,12 @@ const navItems: NavItem[] = [
         <span>GitHub</span>
       </a>
       <a
-        href="#launch"
-        class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-black bg-[#ededed] hover:bg-white transition-all shadow-sm"
+        href="http://localhost:3000"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-black bg-[#ededed] hover:bg-white transition-all shadow-sm"
       >
-        <span>Launch Studio</span>
+        <span>Open Web App</span>
       </a>
     </div>
   </nav>
