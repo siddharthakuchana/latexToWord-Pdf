@@ -10,7 +10,11 @@ converted/
 .streamlit/secrets.toml
 scratch/
 
-# Frontend
+# Landing Site
+landing/node_modules/
+landing/dist/
+landing/.astro/
+
 frontend/node_modules/
 frontend/.next/
 frontend/.vercel/

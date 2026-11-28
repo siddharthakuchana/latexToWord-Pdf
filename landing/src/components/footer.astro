@@ -1,0 +1,85 @@
+---
+import LikeButton from "../React/LikeButton.tsx";
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="w-full py-16 border-t border-white/[0.08]">
+  <div class="max-w-5xl mx-auto space-y-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+      <!-- Col 1: Brand & Socials -->
+      <div class="space-y-5">
+        <div class="flex items-center gap-2">
+          <div class="w-6 h-6 rounded-md bg-[#232325] border border-white/10 flex items-center justify-center text-xs font-mono font-semibold text-white">
+            D
+          </div>
+          <span class="font-semibold text-white tracking-normal">DOCstudio<span class="text-[#a1a1aa] font-normal">Pro</span></span>
+        </div>
+        <p class="text-xs text-[#a1a1aa] leading-relaxed">
+          Instrument-grade document synthesis and engineering workstation. 100% private, local C & Python execution.
+        </p>
+
+        <div class="flex items-center gap-3">
+          <a
+            href="https://github.com/siddharthakuchana/latexToWord-Pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-2 rounded-lg bg-[#19191b] border border-white/10 text-[#a1a1aa] hover:text-white hover:border-white/20 transition-all"
+            aria-label="GitHub Repository"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+          </a>
+          <LikeButton client:idle />
+        </div>
+      </div>
+
+      <!-- Col 2: Specifications & Tech -->
+      <div class="space-y-3 font-mono text-xs text-[#a1a1aa]">
+        <div class="text-white font-medium uppercase tracking-wider text-[11px]">System Specifications</div>
+        <div class="flex items-center gap-2">
+          <span class="text-emerald-400">●</span>
+          <span>Core Runtimes: Python 3.12+ · PyMuPDF 1.25+</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-emerald-400">●</span>
+          <span>Web Platform: Next.js 16 · React 19 · Astro 7</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-emerald-400">●</span>
+          <span>Styling: Tailwind CSS v3 / v4 (Unslop Dark)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-emerald-400">●</span>
+          <span>Security: 100% In-Memory Stream Buffer</span>
+        </div>
+      </div>
+
+      <!-- Col 3: Focus Audio Player (DarkMinimal Feature) -->
+      <div class="space-y-2">
+        <div class="text-[11px] font-mono uppercase tracking-wider text-[#71717a]">Focus Audio Integration</div>
+        <div class="rounded-xl overflow-hidden border border-white/10 bg-[#19191b]">
+          <iframe
+            style="border-radius:12px; border:0;"
+            src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator&theme=0"
+            class="w-full h-36"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Copyright -->
+    <div class="pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between text-xs text-[#71717a] font-mono gap-4">
+      <div>
+        Copyright © {currentYear} DOCstudioPro. Distributed under MIT License.
+      </div>
+      <div>
+        DarkMinimal template by <a href="https://github.com/Gothsec/dark-minimal" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline">Gothsec</a>.
+      </div>
+    </div>
+  </div>
+</footer>

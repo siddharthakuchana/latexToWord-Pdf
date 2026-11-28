@@ -1,0 +1,110 @@
+---
+import LetterGlitch from "../React/LetterGlitch.tsx";
+import LogoWall from "../components/logoWall.astro";
+---
+
+<section class="relative pt-32 pb-16 md:pt-44 md:pb-24 overflow-hidden" id="home">
+  <!-- Subtle Background Canvas Accent -->
+  <div class="absolute inset-0 pointer-events-none opacity-[0.14] overflow-hidden">
+    <LetterGlitch
+      client:idle
+      glitchColors={["#27272a", "#3f3f46", "#10b981"]}
+      glitchSpeed={45}
+      centerVignette={true}
+      outerVignette={true}
+      smooth={true}
+    />
+  </div>
+
+  <div class="relative max-w-5xl mx-auto space-y-10">
+    <!-- Eyebrow Badge -->
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1c1c1f] border border-white/10 text-xs font-mono text-[#a1a1aa]">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span>DOCSTUDIOPRO · INSTRUMENT-GRADE WORKBENCH</span>
+      <span class="text-white/30">|</span>
+      <span class="text-emerald-400 font-semibold">100% LOCAL PRIVACY</span>
+    </div>
+
+    <!-- Main Title & Subtitle -->
+    <div class="space-y-6">
+      <h1 class="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-white leading-[1.05]">
+        Unified Document <br />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#ededed] to-[#71717a]">
+          Synthesis & Engineering
+        </span>
+      </h1>
+      <p class="max-w-2xl text-base sm:text-lg md:text-xl text-[#a1a1aa] font-normal leading-relaxed">
+        A desktop and web workstation combining <strong class="text-white font-medium">11 dedicated processing engines</strong> for multi-asset synthesis, precision page slicing, OCR extraction, LaTeX compilation, AES-256 encryption, and lossless stream compression.
+      </p>
+    </div>
+
+    <!-- Call to Actions -->
+    <div class="flex flex-wrap items-center gap-3 pt-2">
+      <a
+        href="#launch"
+        class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-black font-medium text-sm hover:bg-[#ededed] transition-all shadow-md hover:scale-[1.02]"
+      >
+        <span>Launch Desktop Workbench</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
+
+      <a
+        href="#engines"
+        class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#1c1c1f] text-[#ededed] font-medium text-sm border border-white/10 hover:border-white/20 hover:bg-[#232326] transition-all"
+      >
+        <span>Explore 11 Engines</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6 9 6 6 6-6"></path>
+        </svg>
+      </a>
+
+      <a
+        href="https://github.com/siddharthakuchana/latexToWord-Pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-transparent text-[#a1a1aa] font-medium text-sm hover:text-white transition-colors"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+        </svg>
+        <span>GitHub Source</span>
+      </a>
+    </div>
+
+    <!-- Telemetry Badges Bar -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/[0.08]" id="telemetry">
+      <div class="p-4 rounded-xl bg-[#19191b] border border-white/[0.06]">
+        <div class="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider">Architecture</div>
+        <div class="text-2xl font-semibold font-mono text-white mt-1">11 Engines</div>
+        <div class="text-xs text-[#71717a] mt-0.5">Synthesizer & Tools</div>
+      </div>
+
+      <div class="p-4 rounded-xl bg-[#19191b] border border-white/[0.06]">
+        <div class="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider">Privacy Engine</div>
+        <div class="text-2xl font-semibold font-mono text-emerald-400 mt-1">100% Local</div>
+        <div class="text-xs text-[#71717a] mt-0.5">Zero cloud telemetry</div>
+      </div>
+
+      <div class="p-4 rounded-xl bg-[#19191b] border border-white/[0.06]">
+        <div class="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider">Raster Precision</div>
+        <div class="text-2xl font-semibold font-mono text-white mt-1">600 DPI</div>
+        <div class="text-xs text-[#71717a] mt-0.5">PyMuPDF native matrix</div>
+      </div>
+
+      <div class="p-4 rounded-xl bg-[#19191b] border border-white/[0.06]">
+        <div class="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider">Cryptographic Guard</div>
+        <div class="text-2xl font-semibold font-mono text-white mt-1">AES-256</div>
+        <div class="text-xs text-[#71717a] mt-0.5">Security & sanitization</div>
+      </div>
+    </div>
+
+    <!-- Tech Wall -->
+    <div class="pt-6">
+      <div class="text-xs font-mono uppercase tracking-widest text-[#71717a] mb-2">Powered by Native C & Python Runtimes</div>
+      <LogoWall />
+    </div>
+  </div>
+</section>

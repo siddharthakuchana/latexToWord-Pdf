@@ -1,0 +1,130 @@
+<section id="launch" class="w-full py-20 border-t border-white/[0.08]">
+  <div class="max-w-5xl mx-auto space-y-12">
+    <!-- Header -->
+    <div class="space-y-3">
+      <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono text-emerald-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        <span>DEPLOY & LAUNCH</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-semibold text-white tracking-tight">
+        Run DOCstudioPro Locally
+      </h2>
+      <p class="text-base text-[#a1a1aa] max-w-2xl">
+        Execute document workflows on your local machine with full hardware acceleration and zero external network calls.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      <!-- Quickstart Command Center -->
+      <div class="space-y-4">
+        <!-- Desktop Workbench Card -->
+        <div class="p-5 rounded-2xl bg-[#19191b] border border-white/[0.08] space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider">Option A · Desktop Studio</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-xs font-mono border border-emerald-500/20">Port 8501</span>
+          </div>
+          <div class="text-sm font-medium text-white">Streamlit High-Performance Workbench</div>
+          <p class="text-xs text-[#a1a1aa]">
+            Full instrument-grade workstation with instant live reload and direct file access.
+          </p>
+          <div class="p-3 rounded-lg bg-black/60 border border-white/[0.06] font-mono text-xs text-emerald-400 flex items-center justify-between">
+            <code>streamlit run app.py</code>
+            <span class="text-[#71717a] text-[11px]">Desktop</span>
+          </div>
+        </div>
+
+        <!-- Web App + API Card -->
+        <div class="p-5 rounded-2xl bg-[#19191b] border border-white/[0.08] space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider">Option B · Web Application & API</span>
+            <span class="px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 text-xs font-mono border border-blue-500/20">Port 3000 / 8000</span>
+          </div>
+          <div class="text-sm font-medium text-white">Next.js 16 Web UI + FastAPI Engine</div>
+          <p class="text-xs text-[#a1a1aa]">
+            Modern reactive single-page app with asynchronous batch document processing.
+          </p>
+          <div class="space-y-2">
+            <div class="p-3 rounded-lg bg-black/60 border border-white/[0.06] font-mono text-xs text-blue-400 flex items-center justify-between">
+              <code>python server.py</code>
+              <span class="text-[#71717a] text-[11px]">Backend (:8000)</span>
+            </div>
+            <div class="p-3 rounded-lg bg-black/60 border border-white/[0.06] font-mono text-xs text-blue-400 flex items-center justify-between">
+              <code>cd frontend && npm run dev</code>
+              <span class="text-[#71717a] text-[11px]">Frontend (:3000)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Developer Feedback & Inquiry Box -->
+      <div class="p-6 rounded-2xl bg-[#19191b] border border-white/[0.08] space-y-5">
+        <div>
+          <h3 class="text-lg font-semibold text-white">Contact & Feature Requests</h3>
+          <p class="text-xs text-[#a1a1aa] mt-1">
+            Need an additional document engine, custom workflow, or enterprise deployment? Send a note or open a GitHub issue.
+          </p>
+        </div>
+
+        <form
+          id="contact-form"
+          action="https://formspree.io/f/YOUR_FORM_ID_HERE"
+          method="POST"
+          class="flex flex-col gap-3 font-mono text-xs"
+        >
+          <div>
+            <label class="block text-[11px] text-[#71717a] mb-1">YOUR NAME</label>
+            <input
+              type="text"
+              name="from_name"
+              placeholder="e.g. Alex Turing"
+              required
+              class="w-full px-3.5 py-2.5 bg-[#141415] text-[#ededed] border border-white/10 rounded-lg focus:outline-none focus:border-emerald-500 font-mono"
+            />
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-[#71717a] mb-1">EMAIL ADDRESS</label>
+            <input
+              type="email"
+              name="reply_to"
+              placeholder="alex@example.com"
+              required
+              class="w-full px-3.5 py-2.5 bg-[#141415] text-[#ededed] border border-white/10 rounded-lg focus:outline-none focus:border-emerald-500 font-mono"
+            />
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-[#71717a] mb-1">MESSAGE / INQUIRY</label>
+            <textarea
+              name="message"
+              placeholder="Describe requested engine features or questions..."
+              rows="4"
+              required
+              class="w-full px-3.5 py-2.5 bg-[#141415] text-[#ededed] border border-white/10 rounded-lg focus:outline-none focus:border-emerald-500 resize-none font-mono"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="mt-1 w-full py-3 bg-white text-black font-semibold rounded-lg hover:bg-[#ededed] transition-colors flex items-center justify-center gap-2 cursor-pointer font-sans text-xs tracking-normal"
+          >
+            <span>Submit Dispatch</span>
+            <span>→</span>
+          </button>
+        </form>
+
+        <div class="pt-3 border-t border-white/[0.06] text-center">
+          <a
+            href="https://github.com/siddharthakuchana/latexToWord-Pdf/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs text-[#a1a1aa] hover:text-white transition-colors inline-flex items-center gap-1.5"
+          >
+            <span>Or open a tracking issue on GitHub</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

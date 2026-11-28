@@ -135,7 +135,19 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to experience the interactive UI with `PatternWaves`, `MicroSlats`, and `FlexCarousel`.
+Open [http://localhost:3000](http://localhost:3000) to experience the instrument-grade desktop workbench layout.
+
+---
+
+### Option C: DarkMinimal Product Showcase & Landing Site (Astro + React + Tailwind)
+
+Launch the official DarkMinimal showcase and landing website:
+```bash
+cd landing
+npm install
+npm run dev
+```
+The showcase site will open at [http://localhost:4321](http://localhost:4321).
 
 ---
 

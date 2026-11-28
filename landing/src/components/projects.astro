@@ -1,0 +1,215 @@
+---
+interface Engine {
+  id: string;
+  number: string;
+  title: string;
+  tagline: string;
+  description: string;
+  capabilities: string[];
+  inputs: string;
+  outputs: string;
+  status: string;
+}
+
+const engines: Engine[] = [
+  {
+    id: "docmerge",
+    number: "01",
+    title: "DocMerge",
+    tagline: "Universal Multi-Asset Synthesizer",
+    description: "Joins mixed collections of PDFs, JPEGs, PNGs, WEBPs, BMPs, and TIFFs into an optimized single PDF or packaged asset zip.",
+    capabilities: ["Drag & drop reordering", "Format normalization", "Batch join", "Zero transcoding loss"],
+    inputs: "PDF, JPG, PNG, WEBP, TIFF, BMP",
+    outputs: "PDF, Image ZIP",
+    status: "Production Ready",
+  },
+  {
+    id: "pageslicer",
+    number: "02",
+    title: "PageSlicer",
+    tagline: "Precision Splitter & Range Extractor",
+    description: "Splits large documents into single standalone pages or extracts custom comma-separated page ranges (e.g. 1-4, 8, 12-15).",
+    capabilities: ["Single page burst", "Range extraction", "Non-contiguous selection", "Instant zip bundle"],
+    inputs: "PDF",
+    outputs: "Individual PDFs, ZIP",
+    status: "Production Ready",
+  },
+  {
+    id: "pageforge",
+    number: "03",
+    title: "PageForge",
+    tagline: "Geometry, Rotation & Bates Numbering",
+    description: "Transforms PDF page geometry with 90°/180°/270° orientation adjustments, visual page deletion, and dynamic header/footer Bates numbering.",
+    capabilities: ["Rotation matrix", "Dynamic Bates stamping", "Page deletion", "Reorder pipeline"],
+    inputs: "PDF",
+    outputs: "Cleaned & Stamped PDF",
+    status: "Production Ready",
+  },
+  {
+    id: "guardpdf",
+    number: "04",
+    title: "GuardPDF",
+    tagline: "Security, Encryption & Privacy Suite",
+    description: "Applies 128/256-bit AES encryption with granular permissions (printing, copying), embeds custom diagonal watermarks, and purges metadata.",
+    capabilities: ["AES-256 encryption", "Text & logo watermarks", "Metadata scrubbing", "Decryption utility"],
+    inputs: "PDF",
+    outputs: "Secured PDF",
+    status: "Security Standard",
+  },
+  {
+    id: "pixelrender",
+    number: "05",
+    title: "PixelRender",
+    tagline: "High-Resolution Page to Image Rasterizer",
+    description: "Renders vector PDF pages into crystal-clear raster images from 72 to 600 DPI using native PyMuPDF sub-pixel antialiasing.",
+    capabilities: ["72–600 DPI resolution", "PNG/JPEG/WEBP/TIFF", "Batch gallery preview", "Zip export"],
+    inputs: "PDF",
+    outputs: "PNG, JPG, WEBP, TIFF",
+    status: "Production Ready",
+  },
+  {
+    id: "diffvision",
+    number: "06",
+    title: "DiffVision",
+    tagline: "Visual Document Comparator",
+    description: "Performs pixel-level comparison between two document revisions, highlighting additions, removals, and shifts with a red/green delta mask.",
+    capabilities: ["Pixel-level delta inspection", "Side-by-side view", "Change percentage meter", "Visual overlay"],
+    inputs: "PDF (Original + Revision)",
+    outputs: "Visual Diff Map, PNG",
+    status: "Production Ready",
+  },
+  {
+    id: "textscope",
+    number: "07",
+    title: "TextScope",
+    tagline: "Text, Table & OCR Extraction Studio",
+    description: "Extracts structured text, tabular data, and embedded images. Powered by Tesseract OCR for scanned and legacy document recognition.",
+    capabilities: ["Tesseract OCR engine", "Table structure parsing", "Telemetry metrics", "Plain text export"],
+    inputs: "PDF, Scanned Documents",
+    outputs: "TXT, CSV, JSON",
+    status: "Production Ready",
+  },
+  {
+    id: "audiodoc",
+    number: "08",
+    title: "AudioDoc",
+    tagline: "Text-to-Speech Audiobook Studio",
+    description: "Synthesizes spoken audio narration directly from document text using offline voice engines with variable rate and pitch controls.",
+    capabilities: ["Offline pyttsx3 runtime", "WAV & MP3 encoding", "Speaking rate adjustment", "Audio playback bar"],
+    inputs: "PDF, Text",
+    outputs: "MP3, WAV",
+    status: "Production Ready",
+  },
+  {
+    id: "opticompress",
+    number: "09",
+    title: "OptiCompress",
+    tagline: "Lossless & Visual Stream Compressor",
+    description: "Dual-engine compressor utilizing Ghostscript and PyMuPDF stream reduction to shrink document file size by 30% to 80% without readability loss.",
+    capabilities: ["Ghostscript PDF engine", "Screen/Ebook/Prepress presets", "Real-time savings counter", "Zero quality compromise"],
+    inputs: "PDF",
+    outputs: "Compressed PDF",
+    status: "High Efficiency",
+  },
+  {
+    id: "texpublish",
+    number: "10",
+    title: "TeXPublish",
+    tagline: "LaTeX Document & Equation Studio",
+    description: "Compiles raw LaTeX into editable Word (`.docx`) and publication-ready PDF. Features an interactive Math Formula studio and BibTeX validator.",
+    capabilities: ["Pandoc + XeLaTeX compiler", "Math formula PNG render", "BibTeX citation formatter", "Syntax validator"],
+    inputs: "LaTeX (.tex), BibTeX",
+    outputs: "DOCX, PDF, PNG",
+    status: "Academic Grade",
+  },
+  {
+    id: "docconvert",
+    number: "11",
+    title: "DocConvert",
+    tagline: "Universal Document Converter & Renamer",
+    description: "Converts PDF to editable Microsoft Word (`.docx`), Word to PDF, or sanitizes internal PDF form streams with real-time target renaming.",
+    capabilities: ["PDF to DOCX conversion", "DOCX to PDF conversion", "Stream flattening", "Real-time sanitize & rename"],
+    inputs: "PDF, DOCX",
+    outputs: "DOCX, PDF",
+    status: "Production Ready",
+  },
+];
+---
+
+<section id="engines" class="py-20 border-t border-white/[0.08]">
+  <div class="max-w-5xl mx-auto space-y-12">
+    <!-- Header -->
+    <div class="space-y-3">
+      <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/10 text-xs font-mono text-[#a1a1aa]">
+        <span>CORE ARCHITECTURE</span>
+        <span class="text-white/30">·</span>
+        <span class="text-white">11 SPECIALIZED ENGINES</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-semibold text-white tracking-tight">
+        Document Engines Catalog
+      </h2>
+      <p class="text-base text-[#a1a1aa] max-w-2xl">
+        Every tool in DOCstudioPro is an autonomous engine designed for high-throughput, in-memory execution with zero cloud exposure.
+      </p>
+    </div>
+
+    <!-- Engines Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {
+        engines.map((engine) => (
+          <div class="flex flex-col justify-between p-5 rounded-2xl bg-[#19191b] border border-white/[0.06] hover:border-white/20 transition-all duration-300 group hover:-translate-y-1">
+            <div class="space-y-4">
+              <!-- Top Row: Engine number & Status -->
+              <div class="flex items-center justify-between text-xs font-mono">
+                <span class="text-emerald-400 font-semibold">{engine.number}</span>
+                <span class="px-2 py-0.5 rounded bg-white/[0.04] text-[#a1a1aa] border border-white/[0.06]">
+                  {engine.status}
+                </span>
+              </div>
+
+              <!-- Engine Title -->
+              <div>
+                <h3 class="text-lg font-semibold text-white group-hover:text-emerald-300 transition-colors">
+                  {engine.title}
+                </h3>
+                <div class="text-xs font-mono text-[#71717a] mt-0.5">
+                  {engine.tagline}
+                </div>
+              </div>
+
+              <!-- Description -->
+              <p class="text-xs text-[#a1a1aa] leading-relaxed">
+                {engine.description}
+              </p>
+
+              <!-- Capability Pills -->
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                {
+                  engine.capabilities.map((cap) => (
+                    <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#141415] text-[#a1a1aa] border border-white/[0.05]">
+                      {cap}
+                    </span>
+                  ))
+                }
+              </div>
+            </div>
+
+            <!-- Card Footer: Formats & Launch -->
+            <div class="pt-5 mt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono">
+              <div class="text-[#71717a] truncate max-w-[170px]">
+                {engine.inputs} ➔ {engine.outputs}
+              </div>
+              <a
+                href="#launch"
+                class="inline-flex items-center gap-1 text-white hover:text-emerald-400 transition-colors font-medium"
+              >
+                <span>Run</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

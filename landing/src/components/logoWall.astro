@@ -1,0 +1,64 @@
+---
+const technologies = [
+  { id: "python", name: "Python 3.12+" },
+  { id: "fastapi", name: "FastAPI" },
+  { id: "pdf", name: "PyMuPDF C-Engine" },
+  { id: "next", name: "Next.js 16" },
+  { id: "react", name: "React 19" },
+  { id: "typeScript", name: "TypeScript" },
+  { id: "tailwindcss", name: "Tailwind CSS" },
+  { id: "astro", name: "Astro v7" },
+  { id: "git", name: "Git Engine" },
+  { id: "bash", name: "Ghostscript" },
+  { id: "nodejs", name: "Node.js" },
+];
+---
+
+<div class="relative overflow-x-hidden py-4 border-y border-white/[0.06]">
+  <div class="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#141415] to-transparent z-20"></div>
+  <div class="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#141415] to-transparent z-20"></div>
+
+  <div class="flex animate-scroll w-max will-change-transform">
+    {
+      [...technologies, ...technologies].map((tech, index) => (
+        <div 
+          class="flex items-center gap-2.5 pr-10 md:pr-14 group transition-all duration-300"
+          aria-hidden={index >= technologies.length ? "true" : "false"}
+        >
+          <img
+            src={`/svg/${tech.id}.svg`}
+            alt={tech.name}
+            class="h-5 w-5 object-contain transition-transform group-hover:scale-110 opacity-70 group-hover:opacity-100"
+            width="20"
+            height="20"
+            loading={index < technologies.length ? "eager" : "lazy"}
+            decoding="async"
+          />
+          <span class="text-xs font-mono text-[#a1a1aa] group-hover:text-white whitespace-nowrap">
+            {tech.name}
+          </span>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style is:global>
+  @keyframes scroll {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  .animate-scroll {
+    animation: scroll 40s linear infinite;
+  }
+
+  @media (min-width: 768px) {
+    .animate-scroll {
+      animation-duration: 35s;
+    }
+  }
+</style>
